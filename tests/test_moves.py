@@ -1,0 +1,37 @@
+from core.board import Board
+from core.pieces import Rook, King, Pawn
+
+
+def test_basic_legal_moves():
+    board = Board()
+    vez = board.get_piece(7, 0)
+    assert board.get_legal_moves(vez) == []
+
+    jezdec = board.get_piece(7, 1)
+    assert set(board.get_legal_moves(jezdec)) == {(5, 0), (5, 2)}
+
+
+def test_pin_and_check():
+    board = Board()
+    board.grid = [[None for _ in range(8)] for _ in range(8)]
+
+    bily_kral = King('w', 7, 4)
+    bily_pesec = Pawn('w', 6, 4)
+    cerna_vez = Rook('b', 0, 4)
+
+    board.grid[7][4] = bily_kral
+    board.grid[6][4] = bily_pesec
+    board.grid[0][4] = cerna_vez
+
+    assert board.get_legal_moves(bily_pesec) == []
+
+    legalni_tahy_krale = board.get_legal_moves(bily_kral)
+    assert (6, 4) not in legalni_tahy_krale
+    assert (7, 3) in legalni_tahy_krale
+    assert (7, 5) in legalni_tahy_krale
+
+
+if __name__ == "__main__":
+    test_basic_legal_moves()
+    test_pin_and_check()
+    print("Vsechny testy legalnich tahu a sachu uspesne prosly!")
