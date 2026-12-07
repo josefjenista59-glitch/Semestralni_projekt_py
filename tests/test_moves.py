@@ -30,3 +30,13 @@ def test_pin_and_check():
     board.grid[4][1] = cerny_strelec
 
     assert board.get_legal_moves(bily_pesec) == []
+    legalni_tahy_krale = board.get_legal_moves(bily_kral)
+    assert (6, 3) not in legalni_tahy_krale  # vlastni pesec blokuje
+    assert (7, 3) in legalni_tahy_krale
+    assert (7, 5) in legalni_tahy_krale
+
+
+if __name__ == "_main_":
+    test_basic_legal_moves()
+    test_pin_and_check()
+    print("Vsechny testy legalnich tahu a sachu uspesne prosly!")
